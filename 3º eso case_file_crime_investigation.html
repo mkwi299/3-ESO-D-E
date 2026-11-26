@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case File: Crime & Investigation — English Practice</title>
+  <style>
+    :root {
+      --bg-main: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-alt: #263348;
+      --border: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.15);
+      --error: #ef4444;
+      --error-soft: rgba(239, 68, 68, 0.15);
+      --radius: 12px;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-main);
+      background-image: radial-gradient(circle at 15% 15%, rgba(245, 158, 11, 0.06), transparent 35%),
+                        radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.06), transparent 35%);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Header & Progress */
+    header.topbar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .topbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .badge-case {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .student-tag {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      background: var(--bg-main);
+      padding: 4px 10px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-main);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #fbbf24);
+      transition: width 0.35s ease;
+    }
+
+    /* Section Navigation Tabs */
+    .section-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-tab {
+      background: var(--bg-main);
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .nav-tab:hover {
+      border-color: var(--accent);
+      color: var(--text-main);
+    }
+
+    .nav-tab.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .nav-tab .tab-sub {
+      font-size: 0.76rem;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    /* Step Jumper Pills */
+    .step-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .step-dot {
+      min-width: 32px;
+      height: 32px;
+      padding: 0 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .step-dot:hover {
+      border-color: var(--accent);
+      color: var(--text-main);
+    }
+
+    .step-dot.current {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .step-dot.done-ok {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .step-dot.done-warn {
+      border-color: var(--error);
+      background: var(--error-soft);
+      color: #fca5a5;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: var(--accent);
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    p {
+      margin-bottom: 12px;
+    }
+
+    .muted {
+      color: var(--text-muted);
+    }
+
+    /* Time breakdown grid */
+    .time-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin: 16px 0 20px;
+    }
+
+    .time-box {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .time-box strong {
+      display: block;
+      color: var(--accent);
+      font-size: 0.95rem;
+    }
+
+    .time-box span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Inputs & Buttons */
+    label.field-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text-main);
+      transition: border-color 0.2s;
+      font-family: inherit;
+    }
+
+    input[type="text"]:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.08s ease, background-color 0.2s, opacity 0.2s;
+      min-height: 46px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card-alt);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #31415a;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+      align-items: center;
+    }
+
+    /* Section Header Banner */
+    .section-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .q-counter {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Grammar Cheat Sheet Toggle */
+    .cheat-toggle {
+      background: var(--blue-soft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--blue);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cheat-box {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+    }
+
+    .cheat-box ul {
+      margin-left: 18px;
+      margin-top: 6px;
+    }
+
+    .cheat-box li {
+      margin-bottom: 6px;
+    }
+
+    /* Question Styles */
+    .task-instruction {
+      font-size: 0.95rem;
+      color: var(--blue);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--bg-main);
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px dashed var(--border);
+      margin-bottom: 14px;
+    }
+
+    .bank-chip {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .bank-chip:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .prompt-sentence {
+      font-size: 1.12rem;
+      background: var(--bg-main);
+      padding: 16px;
+      border-radius: 10px;
+      border-left: 4px solid var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      background: var(--bg-main);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      color: var(--text-main);
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--bg-card-alt);
+    }
+
+    .option-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .option-btn.correct-opt {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .option-btn.wrong-opt {
+      border-color: var(--error);
+      background: var(--error-soft);
+    }
+
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-card-alt);
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    /* Cloze passage */
+    .cloze-passage {
+      background: var(--bg-main);
+      padding: 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      line-height: 2.1;
+      font-size: 1.03rem;
+    }
+
+    .cloze-select {
+      display: inline-block;
+      width: auto;
+      min-width: 155px;
+      padding: 4px 10px;
+      margin: 0 4px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      border-color: var(--accent);
+    }
+
+    /* Reading Story Box */
+    .story-box {
+      background: #131c31;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 18px;
+      font-size: 1.02rem;
+      line-height: 1.72;
+    }
+
+    .story-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    .story-box p {
+      margin-bottom: 12px;
+    }
+
+    .story-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Matching Grid */
+    .match-row {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 680px) {
+      .match-row {
+        grid-template-columns: 1.1fr 1fr;
+        align-items: center;
+        gap: 14px;
+      }
+    }
+
+    .match-left {
+      font-weight: 600;
+    }
+
+    /* True/False + Evidence */
+    .tf-choices {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .tf-btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .tf-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Feedback Box */
+    .feedback {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border-left: 4px solid;
+      font-size: 0.96rem;
+    }
+
+    .feedback.success {
+      background: var(--success-soft);
+      border-color: var(--success);
+    }
+
+    .feedback.hint {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .feedback.error {
+      background: var(--error-soft);
+      border-color: var(--error);
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .warn-inline {
+      color: #fbbf24;
+      font-size: 0.9rem;
+      margin-top: 8px;
+      display: none;
+    }
+
+    /* Final Score Screen */
+    .score-circle {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 6px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 16px auto;
+      background: var(--bg-main);
+    }
+
+    .score-num {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .score-den {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.95rem;
+    }
+
+    .summary-table th, .summary-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .summary-table th {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= PRINT WORKSHEET STYLES ================= */
+    #print-worksheet {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        font-size: 11pt;
+        line-height: 1.45;
+      }
+
+      #interactive-app {
+        display: none !important;
+      }
+
+      #print-worksheet {
+        display: block !important;
+        max-width: 100%;
+      }
+
+      .pw-header {
+        border-bottom: 2px solid #000;
+        padding-bottom: 8px;
+        margin-bottom: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+
+      .pw-header h1 {
+        color: #000 !important;
+        font-size: 15pt;
+        margin: 0;
+      }
+
+      .pw-meta {
+        display: flex;
+        gap: 24px;
+        margin-bottom: 14px;
+        font-size: 10.5pt;
+      }
+
+      .pw-section {
+        margin-bottom: 18px;
+        page-break-inside: avoid;
+      }
+
+      .pw-section-title {
+        background: #eeeeee !important;
+        border: 1px solid #000;
+        padding: 4px 8px;
+        font-weight: 700;
+        font-size: 11.5pt;
+        margin-bottom: 8px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .pw-bank {
+        border: 1px solid #000;
+        padding: 6px 10px;
+        margin-bottom: 8px;
+        font-weight: 600;
+      }
+
+      .pw-q {
+        margin-bottom: 7px;
+      }
+
+      .pw-line {
+        display: inline-block;
+        border-bottom: 1px solid #000;
+        min-width: 130px;
+        height: 14px;
+      }
+
+      .pw-story {
+        border: 1px solid #000;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+        font-size: 10.5pt;
+      }
+
+      .pw-match-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 12px;
+      }
+
+      .pw-match-table td {
+        padding: 5px 6px;
+        vertical-align: top;
+      }
+
+      .pw-tf-item {
+        margin-bottom: 12px;
+      }
+
+      .pw-evidence-line {
+        border-bottom: 1px solid #000;
+        height: 20px;
+        margin-top: 4px;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div id="interactive-app" class="container">
+  <!-- Top Progress Header -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-row">
+      <div class="badge-case">🔍 CASE FILE: UNIT 2 PRACTICE</div>
+      <div class="student-tag" id="student-display">Estudiante: Sin identificar</div>
+    </div>
+    <div class="progress-meta">
+      <span id="progress-label">Inicio</span>
+      <span id="progress-percent">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <nav class="section-nav hidden" id="section-nav" aria-label="Navegación entre secciones">
+      <button type="button" class="nav-tab" data-sec="vocab">
+        <span>1. Vocabulary</span>
+        <span class="tab-sub" id="tab-sub-vocab">0 / 12</span>
+      </button>
+      <button type="button" class="nav-tab" data-sec="grammar">
+        <span>2. Grammar</span>
+        <span class="tab-sub" id="tab-sub-grammar">0 / 12</span>
+      </button>
+      <button type="button" class="nav-tab" data-sec="reading">
+        <span>3. Reading</span>
+        <span class="tab-sub" id="tab-sub-reading">0 / 10</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- SCREEN 1: INTRO -->
+  <section id="screen-intro" class="card">
+    <h1>Práctica interactiva: Crime &amp; Investigation</h1>
+    <p class="muted">Repaso individual de vocabulario, gramática (Past Simple y Past Perfect Simple) y comprensión escrita.</p>
+
+    <div class="time-grid">
+      <div class="time-box">
+        <strong>1. Vocabulary</strong>
+        <span>12 ejercicios · ~10 min</span>
+      </div>
+      <div class="time-box">
+        <strong>2. Grammar</strong>
+        <span>12 ejercicios · ~12 min</span>
+      </div>
+      <div class="time-box">
+        <strong>3. Reading</strong>
+        <span>Texto + 10 preguntas · ~15 min</span>
+      </div>
+      <div class="time-box">
+        <strong>Inicio y cierre</strong>
+        <span>Instrucciones y nota · ~3 min</span>
+      </div>
+    </div>
+
+    <div style="background: var(--bg-main); padding: 14px 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 18px; font-size: 0.95rem;">
+      <strong>¿Cómo funciona?</strong>
+      <ul style="margin-left: 18px; margin-top: 6px;">
+        <li>La práctica dura aproximadamente <strong>40 minutos</strong>. Avanza a tu propio ritmo; no hay cuenta atrás.</li>
+        <li>Puedes <strong>cambiar libremente de sección</strong> (Vocabulary, Grammar o Reading) en cualquier momento desde las pestañas superiores sin perder lo que hayas hecho.</li>
+        <li>En cada actividad tienes <strong>dos intentos</strong>: si fallas el primero, recibirás una pista antes de volver a intentarlo.</li>
+        <li>Al terminar obtendrás una nota sobre <strong>10</strong> (100 % de puntos al primer intento y 50 % al segundo).</li>
+      </ul>
+    </div>
+
+    <label for="student-name" class="field-label">Escribe tu nombre y apellidos para comenzar:</label>
+    <input type="text" id="student-name" placeholder="Ej. Lucía Martínez" autocomplete="name">
+    <p class="warn-inline" id="name-warning">Por favor, escribe tu nombre antes de empezar.</p>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btn-start">Comenzar práctica →</button>
+      <button class="btn btn-secondary" onclick="window.print()">🖨️ Imprimir / Guardar como PDF</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: ACTIVE QUESTION -->
+  <section id="screen-quiz" class="card hidden">
+    <div class="section-banner">
+      <span class="section-pill" id="sec-pill">Section 1 · Vocabulary</span>
+      <span class="q-counter" id="q-counter">Ejercicio 1 de 26</span>
+    </div>
+
+    <!-- Quick Jump Dots for current section -->
+    <div class="step-dots" id="step-dots"></div>
+
+    <!-- Optional Grammar Reference -->
+    <div id="grammar-ref-wrap" class="hidden">
+      <button type="button" class="cheat-toggle" id="toggle-cheat">
+        <span>📘 Recordatorio rápido: Past Perfect Simple vs. Past Simple</span>
+        <span id="cheat-arrow">Mostrar ▼</span>
+      </button>
+      <div class="cheat-box hidden" id="cheat-box">
+        <p><strong>Past Perfect Simple:</strong> <code>had / hadn't + past participle</code> (ej. <em>had escaped, hadn't noticed</em>).</p>
+        <ul>
+          <li>Se usa para indicar una acción que ocurrió <strong>antes</strong> de otra acción pasada (que va en <em>Past Simple</em>).</li>
+          <li><strong>Marcadores habituales:</strong> <em>already, before, after, by the time, never, because</em>.</li>
+          <li><strong>Ejemplo:</strong> <em>When the detective arrived (2.ª acción), the suspect had already disappeared (1.ª acción).</em></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Reading Passage (visible during Section 3) -->
+    <div id="reading-passage-wrap" class="hidden">
+      <div class="story-box">
+        <div class="story-title">The Midnight Bell at Blackwood Hall</div>
+        <p>Last November, a heavy storm hit the small coastal town of Saltwick. At midnight, the old alarm bell at Blackwood Hall, a private museum of local history, suddenly rang across the village. Inspector Clara Vance lived only two streets away, so she put on her coat and hurried through the rain. By the time she arrived at the museum, the front gate was open and the night guard, Arthur Finch, was sitting on the wet steps holding his head.</p>
+        <p>Arthur explained that he had heard strange footsteps in the east gallery around 11:50 pm. When he went to check the room, someone had attacked him from behind and pushed him to the floor. Because the corridor was completely dark, Arthur hadn't seen the person's face. However, he remembered smelling strong cigarette smoke and hearing the back door shut quietly.</p>
+        <p>Inspector Vance immediately searched the east gallery with her torch. A glass display case was broken, and an eighteenth-century silver compass had disappeared. Strangely, the thief hadn't touched several gold coins in the next case. Outside the back door, Vance discovered wet footprints leading toward the harbour, as well as a torn piece of dark blue wool caught on a metal fence.</p>
+        <p>Early the next morning, Vance questioned three suspects at the police station: a local fisherman, a museum cleaner and a collector from London. The fisherman had wet boots, yet he never smoked and had stayed at the harbour pub with friends until 1:00 am. The collector had visited the museum the previous afternoon, but his train ticket proved he had left Saltwick at 8:00 pm.</p>
+        <p>Finally, Vance spoke to the museum cleaner, Martin Cole. He claimed he had been asleep at home all night. However, Vance noticed two important clues: Martin's left sleeve was torn, and his coat smelled strongly of cigarettes. Confronted with the piece of blue wool from the fence, Martin admitted that he had hidden the compass inside an empty paint tin in the museum basement so he could sell it later.</p>
+      </div>
+    </div>
+
+    <!-- Dynamic Question Container -->
+    <div id="question-body"></div>
+
+    <p class="warn-inline" id="answer-warning">Por favor, completa o selecciona una respuesta antes de comprobar.</p>
+
+    <div class="btn-row">
+      <button type="button" class="btn btn-secondary" id="btn-prev">← Anterior</button>
+      <button type="button" class="btn btn-primary" id="btn-submit">Comprobar respuesta</button>
+      <button type="button" class="btn btn-primary" id="btn-next">Siguiente →</button>
+      <button type="button" class="btn btn-secondary" id="btn-finish-now" style="margin-left: auto;">Finalizar y ver nota</button>
+    </div>
+
+    <div id="feedback-area" class="feedback hidden"></div>
+  </section>
+
+  <!-- SCREEN 3: RESULTS -->
+  <section id="screen-results" class="card hidden">
+    <h1>¡Práctica completada!</h1>
+    <p class="muted" id="res-student-line"></p>
+
+    <div class="score-circle">
+      <div class="score-num" id="res-score">0.0</div>
+      <div class="score-den">sobre 10</div>
+    </div>
+
+    <p id="res-message" style="text-align: center; font-weight: 600; font-size: 1.05rem; margin-bottom: 18px;"></p>
+
+    <table class="summary-table">
+      <thead>
+        <tr>
+          <th>Sección</th>
+          <th>Actividades</th>
+          <th>Puntos obtenidos</th>
+        </tr>
+      </thead>
+      <tbody id="res-breakdown"></tbody>
+    </table>
+
+    <div style="background: var(--bg-main); padding: 14px 16px; border-radius: 10px; border: 1px solid var(--border); font-size: 0.92rem; margin-top: 14px;">
+      <p style="margin-bottom: 6px;"><strong>Criterio de puntuación:</strong> Cada una de las 34 preguntas (12 de vocabulario, 12 de gramática y 10 de comprensión escrita) tiene el mismo peso sobre 10. Acertar al primer intento otorga el 100 % del valor; acertar en el segundo intento otorga el 50 %. En True/False, la elección correcta vale la mitad y la evidencia textual la otra mitad.</p>
+      <p style="margin-bottom: 0; color: var(--accent);">📸 Puedes hacer una <strong>captura de pantalla</strong> de este resultado si tu profesor o profesora te la pide.</p>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" id="btn-back-to-quiz">← Volver a las actividades</button>
+      <button class="btn btn-secondary" onclick="window.print()">🖨️ Imprimir / Guardar como PDF</button>
+      <button class="btn btn-secondary" onclick="location.reload()">↻ Reiniciar práctica</button>
+    </div>
+  </section>
+</div>
+
+<!-- STATIC PRINTABLE WORKSHEET (SHOWN ONLY WHEN PRINTING) -->
+<div id="print-worksheet">
+  <div class="pw-header">
+    <h1>UNIT 2 PRACTICE: CRIME &amp; INVESTIGATION</h1>
+    <span>Estimated time: 40 min</span>
+  </div>
+  <div class="pw-meta">
+    <div><strong>Name:</strong> ________________________________________</div>
+    <div><strong>Class:</strong> ______________</div>
+    <div><strong>Mark:</strong> ______ / 10</div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="pw-section">
+    <div class="pw-section-title">SECTION 1: VOCABULARY (~10 minutes)</div>
+    <p><strong>A. Choose the correct option in each sentence.</strong></p>
+    <div class="pw-q">1. The police arrested the main <strong>victim / suspect / jury</strong> outside the station.</div>
+    <div class="pw-q">2. Don't <strong>make a noise / scream / escape</strong>! The baby has just fallen asleep.</div>
+    <div class="pw-q">3. After searching the garden, the detective found a vital <strong>court / clue / judge</strong> near the gate.</div>
+    <div class="pw-q">4. The thief tried to <strong>run away / wonder / faint</strong> when he saw the patrol car.</div>
+
+    <p style="margin-top:10px;"><strong>B. Complete the sentences with the words in the box.</strong></p>
+    <div class="pw-bank">crime scene &nbsp;|&nbsp; innocent &nbsp;|&nbsp; break into &nbsp;|&nbsp; hide</div>
+    <div class="pw-q">5. Two masked men tried to <span class="pw-line"></span> the jewellery shop at 3 am.</div>
+    <div class="pw-q">6. Officers closed the street so nobody could enter the <span class="pw-line"></span>.</div>
+    <div class="pw-q">7. She proved she was at work all morning, so the court declared her <span class="pw-line"></span>.</div>
+    <div class="pw-q">8. The bank robbers decided to <span class="pw-line"></span> the stolen money inside an old barn.</div>
+
+    <p style="margin-top:10px;"><strong>C. Circle the word that does NOT belong in each group.</strong></p>
+    <div class="pw-q">9. &nbsp; judge &nbsp;&nbsp;/&nbsp;&nbsp; lawyer &nbsp;&nbsp;/&nbsp;&nbsp; weapon &nbsp;&nbsp;/&nbsp;&nbsp; jury</div>
+    <div class="pw-q">10. &nbsp; keep quiet &nbsp;&nbsp;/&nbsp;&nbsp; whisper &nbsp;&nbsp;/&nbsp;&nbsp; scream &nbsp;&nbsp;/&nbsp;&nbsp; stay silent</div>
+
+    <p style="margin-top:10px;"><strong>D. Complete the missing letters to form the correct word.</strong></p>
+    <div class="pw-q">11. When the lights went out suddenly, Maya didn't <strong>r _ _ _ _ _ e</strong> (understand) someone was behind her.</div>
+    <div class="pw-q">12. The police finally managed to <strong>c _ _ _ _ _ e</strong> (catch) the criminal at the airport.</div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="pw-section">
+    <div class="pw-section-title">SECTION 2: GRAMMAR — Past Simple &amp; Past Perfect Simple (~12 minutes)</div>
+    <p><strong>A. Complete the sentences with the Past Perfect Simple of the verbs in brackets.</strong></p>
+    <div class="pw-q">1. By the time the fire brigade arrived, the neighbours <span class="pw-line"></span> already <span class="pw-line"></span> (put out) the fire.</div>
+    <div class="pw-q">2. Leo couldn't open his flat because he <span class="pw-line"></span> (leave) his keys at the office.</div>
+    <div class="pw-q">3. <span class="pw-line"></span> you ever <span class="pw-line"></span> (visit) London before your school trip last spring?</div>
+    <div class="pw-q">4. We didn't recognise the actor because he <span class="pw-line"></span> (not appear) in any films for years.</div>
+
+    <p style="margin-top:10px;"><strong>B. Choose the correct verb form.</strong></p>
+    <div class="pw-q">5. After the witnesses <strong>spoke / had spoken</strong> to the inspector, they went home.</div>
+    <div class="pw-q">6. Emma <strong>felt / had felt</strong> relieved because she had passed all her exams.</div>
+    <div class="pw-q">7. By 9 pm, most guests <strong>left / had left</strong> the party.</div>
+    <div class="pw-q">8. How long <strong>had the painting been / was the painting</strong> missing before the museum noticed?</div>
+
+    <p style="margin-top:10px;"><strong>C. Complete the short report with the Past Simple or Past Perfect Simple of the verbs in brackets.</strong></p>
+    <div class="pw-q" style="line-height: 1.8;">
+      Yesterday morning, Mrs Green <strong>(9)</strong> <span class="pw-line"></span> (discover) that her bicycle was gone. Someone <strong>(10)</strong> <span class="pw-line"></span> (cut) the lock during the night. She immediately <strong>(11)</strong> <span class="pw-line"></span> (call) the police, even though she <strong>(12)</strong> <span class="pw-line"></span> (not write) down the bicycle's serial number before the theft.
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="pw-section">
+    <div class="pw-section-title">SECTION 3: READING COMPREHENSION (~15 minutes)</div>
+    <div class="pw-story">
+      <strong>The Midnight Bell at Blackwood Hall</strong><br>
+      Last November, a heavy storm hit the small coastal town of Saltwick. At midnight, the old alarm bell at Blackwood Hall, a private museum of local history, suddenly rang across the village. Inspector Clara Vance lived only two streets away, so she put on her coat and hurried through the rain. By the time she arrived at the museum, the front gate was open and the night guard, Arthur Finch, was sitting on the wet steps holding his head.<br><br>
+      Arthur explained that he had heard strange footsteps in the east gallery around 11:50 pm. When he went to check the room, someone had attacked him from behind and pushed him to the floor. Because the corridor was completely dark, Arthur hadn't seen the person's face. However, he remembered smelling strong cigarette smoke and hearing the back door shut quietly.<br><br>
+      Inspector Vance immediately searched the east gallery with her torch. A glass display case was broken, and an eighteenth-century silver compass had disappeared. Strangely, the thief hadn't touched several gold coins in the next case. Outside the back door, Vance discovered wet footprints leading toward the harbour, as well as a torn piece of dark blue wool caught on a metal fence.<br><br>
+      Early the next morning, Vance questioned three suspects at the police station: a local fisherman, a museum cleaner and a collector from London. The fisherman had wet boots, yet he never smoked and had stayed at the harbour pub with friends until 1:00 am. The collector had visited the museum the previous afternoon, but his train ticket proved he had left Saltwick at 8:00 pm.<br><br>
+      Finally, Vance spoke to the museum cleaner, Martin Cole. He claimed he had been asleep at home all night. However, Vance noticed two important clues: Martin's left sleeve was torn, and his coat smelled strongly of cigarettes. Confronted with the piece of blue wool from the fence, Martin admitted that he had hidden the compass inside an empty paint tin in the museum basement so he could sell it later.
+    </div>
+
+    <p><strong>A. Match the sentence halves (1–5 with a–e).</strong></p>
+    <table class="pw-match-table">
+      <tr>
+        <td>1. Inspector Vance reached the museum quickly because ___</td>
+        <td>a. he was in a pub with friends at midnight.</td>
+      </tr>
+      <tr>
+        <td>2. Arthur couldn't describe the thief because ___</td>
+        <td>b. he wanted to sell it in the future.</td>
+      </tr>
+      <tr>
+        <td>3. The fisherman wasn't the thief because ___</td>
+        <td>c. she lived very close to Blackwood Hall.</td>
+      </tr>
+      <tr>
+        <td>4. The London collector had an alibi because ___</td>
+        <td>d. there was no light in the corridor.</td>
+      </tr>
+      <tr>
+        <td>5. Martin Cole hid the silver compass because ___</td>
+        <td>e. he had taken a train out of town at 8:00 pm.</td>
+      </tr>
+    </table>
+
+    <p><strong>B. Read the statements, circle T (True) or F (False) and copy or explain the evidence from the text.</strong></p>
+    <div class="pw-tf-item">
+      1. The alarm bell rang before Arthur heard footsteps in the east gallery. &nbsp; <strong>T / F</strong>
+      <div class="pw-evidence-line"></div>
+    </div>
+    <div class="pw-tf-item">
+      2. The thief stole both the silver compass and some gold coins. &nbsp; <strong>T / F</strong>
+      <div class="pw-evidence-line"></div>
+    </div>
+    <div class="pw-tf-item">
+      3. Inspector Vance found two clues outside the back door of the museum. &nbsp; <strong>T / F</strong>
+      <div class="pw-evidence-line"></div>
+    </div>
+    <div class="pw-tf-item">
+      4. Martin Cole's coat had a damaged sleeve and smelled of smoke. &nbsp; <strong>T / F</strong>
+      <div class="pw-evidence-line"></div>
+    </div>
+    <div class="pw-tf-item">
+      5. The stolen compass was already in London when Vance questioned Martin. &nbsp; <strong>T / F</strong>
+      <div class="pw-evidence-line"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ==================== DATA BANK ====================
+  // Total 26 interactive steps representing 34 scored items (12 Vocab + 12 Grammar + 5 Reading Match + 5 Reading T/F)
+  const STEPS = [
+    // ---------- SECTION 1: VOCABULARY (12 items) ----------
+    {
+      section: "Section 1 · Vocabulary",
+      itemsCount: 1,
+      type: "mcq",
+      instruction: "Choose the correct word to complete the sentence.",
+      prompt: "The police arrested the main ________ outside the train station.",
+      options: ["victim", "suspect", "jury"],
+      answer: "suspect",
+      hint: "Buscas a la persona de quien la policía sospecha que cometió el delito, no a quien lo sufrió ni al tribunal.",
+      explanation: "A 'suspect' is someone the police believe may have committed a crime."
+    },
+    {
+      section: "Section 1 · Vocabulary",
+      itemsCount: 1,
+      type: "mcq",
+      instruction: "Choose the correct expression to complete the sentence.",
+      prompt: "Don't ________! The baby has just fallen asleep.",
+      options: ["make a noise", "escape", "attack"],
+      answer: "make a noise",
+      hint: "Si el bebé acaba de dormirse, necesitas una expresión relacionada con el sonido.",
+      explanation: "'Make a noise' means to produce a sound that might wake someone up."
+    },
+    {
+      section: "Section 1 · Vocabulary",
+      itemsCount: 1,
+      type: "mcq",
+      instruction: "Choose the correct word to complete the sentence.",
+      prompt: "After searching the garden, the detective found a vital ________ near the gate.",
+      options: ["court", "clue", "judge"],
+      answer: "clue",
+      hint: "Un detective busca pruebas o pistas en el lugar de los hechos.",
+      explanation: "A 'clue' is an object or piece of information that helps solve a mystery or crime."
+    },
+    {
+      section: "Section 1 · Vocabulary",
+      itemsCount: 1,
+      type: "mcq",
+      instruction: "Choose the correct verb to complete the sentence.",
+      prompt: "The thief tried to ________ when he saw the patrol car coming down the street.",
+      options: ["run away", "wonder", "faint"],
+      answer: "run away",
+      hint: "Piensa en lo que hace un ladrón para huir cuando ve un coche patrulla.",
+      explanation: "'Run away' means to escape quickly from a place or person."
+    },
+    {
+      section: "Section 1 · Vocabulary",
+      itemsCount: 1,
+      type: "bank",
+      instruction: "Select a word from the word bank to complete the sentence.",
+      bank: ["crime scene", "innocent", "break into", "hide"],
+      prompt: "Two masked men tried to ________ the jewellery shop at 3 am.",
+      answer: "break into",
+      hint: "Necesitas un verbo que signifique entrar por la fuerza en un edificio para robar.",
+      explanation: "'Break into' means to enter a building illegally and by force."
+    },
+    {
+      section: "Section 1 · Vocabulary",
+      itemsCount: 1,
+      type: "bank",
+      instruction: "Select a word from the word bank to complete the sentence.",
+      bank: ["crime scene", "innocent", "break into", "hide"],
+      prompt: "Officers closed the street so nobody could enter the ________.",
+      answer: "crime scene",
+      hint: "Es el lugar exacto donde ocurrió el delito y donde se recogen pruebas.",
+      explanation: "The 'crime scene' is the place where an illegal act happened."
+    },
+    {
+      section: "Section 1 · Vocabulary",
+      itemsCount: 1,
+      type: "bank",
+      instruction: "Select a word from the word bank to complete the sentence.",
+      bank: ["crime scene", "innocent", "break into", "hide"],
+      prompt: "She proved she was at work all morning, so the court declared her ________.",
+      answer: "innocent",
+      hint: "Si demostró que estaba trabajando, no cometió el delito.",
+      explanation: "'Innocent' means not guilty of a crime."
+    },
+    {
+      section: "Section 1 · Vocabulary",
+      itemsCount: 1,
+      type: "bank",
+      instruction: "Select a word from the word bank to complete the sentence.",
+      bank: ["crime scene", "innocent", "break into", "hide"],
+      prompt: "The bank robbers decided to ________ the stolen money inside an old barn.",
+      answer: "hide",
+      hint: "Necesitas un verbo que signifique esconder algo para que nadie lo encuentre.",
+      explanation: "'Hide' means to put something in a place where it cannot be seen or found."
+    },
+    {
+      section: "Section 1 · Vocabulary",
+      itemsCount: 1,
+      type: "mcq",
+      instruction: "Odd one out: choose the word that does NOT belong in the group.",
+      prompt: "Which word does NOT belong with the others?",
+      options: ["judge", "lawyer", "weapon", "jury"],
+      answer: "weapon",
+      hint: "Tres de estas palabras son personas relacionadas con un juicio; una es un objeto.",
+      explanation: "'Judge', 'lawyer' and 'jury' are people in a court, whereas a 'weapon' is an object used to hurt someone."
+    },
+    {
+      section: "Section 1 · Vocabulary",
+      itemsCount: 1,
+      type: "mcq",
+      instruction: "Odd one out: choose the word or phrase that does NOT belong in the group.",
+      prompt: "Which expression does NOT belong with the others?",
+      options: ["keep quiet", "whisper", "scream", "stay silent"],
+      answer: "scream",
+      hint: "Fíjate en el volumen: tres implican hablar muy bajo o no hablar, y una es gritar fuerte.",
+      explanation: "'Keep quiet', 'whisper' and 'stay silent' involve little or no sound, while 'scream' means to shout loudly."
+    },
+    {
+      section: "Section 1 · Vocabulary",
+      itemsCount: 1,
+      type: "text",
+      instruction: "Complete the word using the given letters and definition.",
+      prompt: "When the lights went out suddenly, Maya didn't <strong>r _ _ _ _ _ e</strong> (understand / become aware) that someone was behind her.",
+      placeholder: "Escribe la palabra completa (7 letras)",
+      answer: ["realise", "realize"],
+      displayAnswer: "realise",
+      hint: "Empieza por 'r', termina en 'e' y significa 'darse cuenta'.",
+      explanation: "'Realise' means to understand or become aware of a situation."
+    },
+    {
+      section: "Section 1 · Vocabulary",
+      itemsCount: 1,
+      type: "text",
+      instruction: "Complete the word using the given letters and definition.",
+      prompt: "The police finally managed to <strong>c _ _ _ _ _ e</strong> (catch) the criminal at the airport.",
+      placeholder: "Escribe la palabra completa (7 letras)",
+      answer: ["capture"],
+      displayAnswer: "capture",
+      hint: "Empieza por 'cap-' y significa atrapar o detener a alguien.",
+      explanation: "'Capture' means to catch a person or animal and prevent them from escaping."
+    },
+
+    // ---------- SECTION 2: GRAMMAR (12 items) ----------
+    {
+      section: "Section 2 · Grammar",
+      itemsCount: 1,
+      type: "text",
+      instruction: "Complete the sentence with the Past Perfect Simple of the verb in brackets.",
+      prompt: "By the time the fire brigade arrived, the neighbours ________ already ________ (put out) the fire.",
+      placeholder: "Ej. had finished",
+      answer: ["had put out", "had already put out"],
+      displayAnswer: "had put out",
+      hint: "Usa 'had' + el participio pasado de 'put' (es un verbo irregular invariable: put - put - put).",
+      explanation: "Past Perfect Simple = had + past participle ('had put out'), because the neighbours extinguished the fire before the fire brigade arrived."
+    },
+    {
+      section: "Section 2 · Grammar",
+      itemsCount: 1,
+      type: "text",
+      instruction: "Complete the sentence with the Past Perfect Simple of the verb in brackets.",
+      prompt: "Leo couldn't open his flat because he ________ (leave) his keys at the office.",
+      placeholder: "Escribe el verbo en Past Perfect Simple",
+      answer: ["had left", "'d left"],
+      displayAnswer: "had left",
+      hint: "Primero olvidó las llaves en la oficina; después no pudo abrir el piso. Participio de 'leave': left.",
+      explanation: "'Had left' shows the earlier past action that explains why he couldn't open the door."
+    },
+    {
+      section: "Section 2 · Grammar",
+      itemsCount: 1,
+      type: "text",
+      instruction: "Complete the question with the Past Perfect Simple of the verb in brackets.",
+      prompt: "________ you ever ________ (visit) London before your school trip last spring?",
+      placeholder: "Escribe: Had ... visited",
+      answer: ["had you ever visited", "had ... visited", "had visited"],
+      displayAnswer: "Had ... visited",
+      hint: "En preguntas con Past Perfect Simple, coloca 'Had' antes del sujeto y el participio regular 'visited' después.",
+      explanation: "Questions in Past Perfect Simple follow the order: Had + subject + (ever) + past participle ('Had you ever visited')."
+    },
+    {
+      section: "Section 2 · Grammar",
+      itemsCount: 1,
+      type: "text",
+      instruction: "Complete the negative sentence with the Past Perfect Simple of the verb in brackets.",
+      prompt: "We didn't recognise the actor because he ________ (not appear) in any films for years.",
+      placeholder: "Escribe la forma negativa",
+      answer: ["hadn't appeared", "had not appeared"],
+      displayAnswer: "hadn't appeared",
+      hint: "Forma negativa: 'hadn't' (o 'had not') + el participio regular de 'appear'.",
+      explanation: "Negative Past Perfect Simple uses 'hadn't' + past participle ('hadn't appeared')."
+    },
+    {
+      section: "Section 2 · Grammar",
+      itemsCount: 1,
+      type: "mcq",
+      instruction: "Choose the correct verb form.",
+      prompt: "After the witnesses ________ to the inspector, they went home.",
+      options: ["spoke", "had spoken"],
+      answer: "had spoken",
+      hint: "El marcador 'after' introduce la acción que ocurrió en primer lugar.",
+      explanation: "The witnesses spoke to the inspector first ('had spoken'), and then they went home ('went')."
+    },
+    {
+      section: "Section 2 · Grammar",
+      itemsCount: 1,
+      type: "mcq",
+      instruction: "Choose the correct verb form.",
+      prompt: "Emma ________ relieved because she had passed all her exams.",
+      options: ["felt", "had felt"],
+      answer: "felt",
+      hint: "Aprobar los exámenes ocurrió primero (had passed); sentirse aliviada fue la consecuencia posterior.",
+      explanation: "'Felt' is in the Past Simple because it happened after she 'had passed' her exams."
+    },
+    {
+      section: "Section 2 · Grammar",
+      itemsCount: 1,
+      type: "mcq",
+      instruction: "Choose the correct verb form.",
+      prompt: "By 9 pm, most guests ________ the party.",
+      options: ["left", "had left"],
+      answer: "had left",
+      hint: "La expresión 'By + hora/momento pasado' suele acompañar al Past Perfect Simple para indicar una acción ya completada antes de esa hora.",
+      explanation: "'By 9 pm' indicates that the action of leaving was already completed before 9 pm ('had left')."
+    },
+    {
+      section: "Section 2 · Grammar",
+      itemsCount: 1,
+      type: "mcq",
+      instruction: "Choose the correct verb form.",
+      prompt: "How long ________ missing before the museum noticed?",
+      options: ["had the painting been", "was the painting"],
+      answer: "had the painting been",
+      hint: "El cuadro desapareció antes de que el museo se diera cuenta ('before the museum noticed').",
+      explanation: "'Had the painting been' expresses a state that started before the museum noticed the theft."
+    },
+    {
+      section: "Section 2 · Grammar",
+      itemsCount: 4,
+      type: "cloze",
+      instruction: "Complete the short police report by choosing Past Simple or Past Perfect Simple for each gap (9–12).",
+      segments: [
+        "Yesterday morning, Mrs Green ",
+        " (discover) that her bicycle was gone. Someone ",
+        " (cut) the lock during the night. She immediately ",
+        " (call) the police, even though she ",
+        " (not write) down the bicycle's serial number before the theft."
+      ],
+      gaps: [
+        { options: ["discovered", "had discovered"], answer: "discovered", label: "Gap 9" },
+        { options: ["cut", "had cut"], answer: "had cut", label: "Gap 10" },
+        { options: ["called", "had called"], answer: "called", label: "Gap 11" },
+        { options: ["didn't write", "hadn't written"], answer: "hadn't written", label: "Gap 12" }
+      ],
+      hint: "Ordena los hechos cronológicamente: 1.º cortar el candado / no apuntar el número (Past Perfect); 2.º descubrir el robo y llamar a la policía (Past Simple).",
+      explanation: "9: 'discovered' (main past event); 10: 'had cut' (happened earlier during the night); 11: 'called' (happened right after discovering it); 12: 'hadn't written' (happened before the theft)."
+    },
+
+    // ---------- SECTION 3: READING (10 items) ----------
+    {
+      section: "Section 3 · Reading Comprehension",
+      itemsCount: 5,
+      type: "matching",
+      instruction: "Part A: Read the story above and match each sentence beginning (1–5) with the correct ending (a–e).",
+      leftItems: [
+        "1. Inspector Vance reached the museum quickly because",
+        "2. Arthur couldn't describe the thief because",
+        "3. The fisherman wasn't the thief because",
+        "4. The London collector had an alibi because",
+        "5. Martin Cole hid the silver compass because"
+      ],
+      rightOptions: [
+        "a. he was in a pub with friends at midnight.",
+        "b. he wanted to sell it in the future.",
+        "c. she lived very close to Blackwood Hall.",
+        "d. there was no light in the corridor.",
+        "e. he had taken a train out of town at 8:00 pm."
+      ],
+      answers: [
+        "c. she lived very close to Blackwood Hall.",
+        "d. there was no light in the corridor.",
+        "a. he was in a pub with friends at midnight.",
+        "e. he had taken a train out of town at 8:00 pm.",
+        "b. he wanted to sell it in the future."
+      ],
+      hint: "Revisa los párrafos 1 y 2 para las frases 1–2, el párrafo 4 para las coartadas de los sospechosos (3–4) y el párrafo 5 para el motivo de Martin (5).",
+      explanation: "1-c (paragraph 1: 'lived only two streets away'); 2-d (paragraph 2: 'corridor was completely dark'); 3-a (paragraph 4: 'stayed at the harbour pub... until 1:00 am'); 4-e (paragraph 4: 'left Saltwick at 8:00 pm'); 5-b (paragraph 5: 'so he could sell it later')."
+    },
+    {
+      section: "Section 3 · Reading Comprehension",
+      itemsCount: 1,
+      type: "tf",
+      instruction: "Part B (1/5): Decide if the statement is True or False, and write brief evidence from the text.",
+      statement: "1. The alarm bell rang before Arthur heard footsteps in the east gallery.",
+      tfAnswer: "False",
+      keywords: ["11:50", "midnight", "footsteps", "before", "earlier", "already", "rang"],
+      modelEvidence: "The footsteps happened around 11:50 pm, whereas the alarm bell rang at midnight.",
+      hint: "Compara la hora en que sonó la campana (párrafo 1) con la hora en que Arthur oyó pasos (párrafo 2).",
+      explanation: "False. Paragraph 1 says the alarm bell rang at midnight, while Paragraph 2 says Arthur had heard footsteps around 11:50 pm."
+    },
+    {
+      section: "Section 3 · Reading Comprehension",
+      itemsCount: 1,
+      type: "tf",
+      instruction: "Part B (2/5): Decide if the statement is True or False, and write brief evidence from the text.",
+      statement: "2. The thief stole both the silver compass and some gold coins.",
+      tfAnswer: "False",
+      keywords: ["hadn't touched", "not touch", "didn't touch", "left", "only", "gold coins"],
+      modelEvidence: "The thief took the silver compass, but hadn't touched the gold coins in the next case.",
+      hint: "Fíjate en lo que dice el párrafo 3 sobre las monedas de oro de la vitrina de al lado.",
+      explanation: "False. Paragraph 3 states: 'Strangely, the thief hadn't touched several gold coins in the next case.'"
+    },
+    {
+      section: "Section 3 · Reading Comprehension",
+      itemsCount: 1,
+      type: "tf",
+      instruction: "Part B (3/5): Decide if the statement is True or False, and write brief evidence from the text.",
+      statement: "3. Inspector Vance found two clues outside the back door of the museum.",
+      tfAnswer: "True",
+      keywords: ["footprints", "wool", "fence", "two", "outside", "back door"],
+      modelEvidence: "Outside the back door, she found wet footprints and a torn piece of dark blue wool on a fence.",
+      hint: "Lee la última frase del párrafo 3 sobre lo que Vance descubrió fuera de la puerta trasera.",
+      explanation: "True. Paragraph 3 mentions two clues outside the back door: 'wet footprints' and 'a torn piece of dark blue wool'."
+    },
+    {
+      section: "Section 3 · Reading Comprehension",
+      itemsCount: 1,
+      type: "tf",
+      instruction: "Part B (4/5): Decide if the statement is True or False, and write brief evidence from the text.",
+      statement: "4. Martin Cole's coat had a damaged sleeve and smelled of smoke.",
+      tfAnswer: "True",
+      keywords: ["sleeve", "torn", "smelled", "cigarettes", "smoke", "coat"],
+      modelEvidence: "Martin's left sleeve was torn and his coat smelled strongly of cigarettes.",
+      hint: "Comprueba las dos pistas que la inspectora observó en la ropa de Martin en el párrafo 5.",
+      explanation: "True. Paragraph 5 says: 'Martin's left sleeve was torn, and his coat smelled strongly of cigarettes.'"
+    },
+    {
+      section: "Section 3 · Reading Comprehension",
+      itemsCount: 1,
+      type: "tf",
+      instruction: "Part B (5/5): Decide if the statement is True or False, and write brief evidence from the text.",
+      statement: "5. The stolen compass was already in London when Vance questioned Martin.",
+      tfAnswer: "False",
+      keywords: ["basement", "paint tin", "museum", "hidden", "hid", "inside"],
+      modelEvidence: "Martin had hidden the compass inside an empty paint tin in the museum basement.",
+      hint: "Lee la última frase de la historia para ver dónde estaba escondida la brújula.",
+      explanation: "False. Martin confessed he 'had hidden the compass inside an empty paint tin in the museum basement'."
+    }
+  ];
+
+  // ==================== STATE ====================
+  let studentName = "";
+  let currentStepIndex = 0;
+
+  // Per-step persistent state so students can freely jump between sections/steps
+  const stepStates = STEPS.map((step) => ({
+    attemptCount: 0,      // 0 = first attempt, 1 = second attempt
+    resolved: false,
+    earnedPoints: 0,
+    statusClass: "",      // "success" | "hint" | "error"
+    feedbackTitle: "",
+    feedbackDetail: "",
+    selectedOption: null, // for mcq
+    textValue: "",        // for bank / text
+    clozeValues: step.gaps ? step.gaps.map(() => "") : [],
+    matchValues: step.leftItems ? step.leftItems.map(() => "") : [],
+    selectedTF: null,     // for tf
+    tfEvidence: ""        // for tf
+  }));
+
+  // ==================== DOM ELEMENTS ====================
+  const screenIntro = document.getElementById("screen-intro");
+  const screenQuiz = document.getElementById("screen-quiz");
+  const screenResults = document.getElementById("screen-results");
+
+  const studentNameInput = document.getElementById("student-name");
+  const nameWarning = document.getElementById("name-warning");
+  const studentDisplay = document.getElementById("student-display");
+
+  const progressLabel = document.getElementById("progress-label");
+  const progressPercent = document.getElementById("progress-percent");
+  const progressFill = document.getElementById("progress-fill");
+  const sectionNav = document.getElementById("section-nav");
+
+  const secPill = document.getElementById("sec-pill");
+  const qCounter = document.getElementById("q-counter");
+  const stepDots = document.getElementById("step-dots");
+  const grammarRefWrap = document.getElementById("grammar-ref-wrap");
+  const toggleCheatBtn = document.getElementById("toggle-cheat");
+  const cheatBox = document.getElementById("cheat-box");
+  const cheatArrow = document.getElementById("cheat-arrow");
+
+  const readingPassageWrap = document.getElementById("reading-passage-wrap");
+  const questionBody = document.getElementById("question-body");
+  const answerWarning = document.getElementById("answer-warning");
+
+  const btnPrev = document.getElementById("btn-prev");
+  const btnSubmit = document.getElementById("btn-submit");
+  const btnNext = document.getElementById("btn-next");
+  const btnFinishNow = document.getElementById("btn-finish-now");
+  const btnBackToQuiz = document.getElementById("btn-back-to-quiz");
+  const feedbackArea = document.getElementById("feedback-area");
+
+  // Helper to identify section key
+  function getSectionKey(sectionTitle) {
+    if (sectionTitle.includes("Vocabulary")) return "vocab";
+    if (sectionTitle.includes("Grammar")) return "grammar";
+    return "reading";
+  }
+
+  // ==================== INIT & NAVIGATION ====================
+  document.getElementById("btn-start").addEventListener("click", () => {
+    const val = studentNameInput.value.trim();
+    if (!val) {
+      nameWarning.style.display = "block";
+      studentNameInput.focus();
+      return;
+    }
+    nameWarning.style.display = "none";
+    studentName = val;
+    studentDisplay.textContent = "Estudiante: " + studentName;
+    screenIntro.classList.add("hidden");
+    screenQuiz.classList.remove("hidden");
+    sectionNav.classList.remove("hidden");
+    loadStep(0);
+  });
+
+  // Top section tabs navigation
+  sectionNav.querySelectorAll(".nav-tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      saveCurrentInputs();
+      const targetSec = tab.getAttribute("data-sec");
+      const firstIndex = STEPS.findIndex(s => getSectionKey(s.section) === targetSec);
+      if (firstIndex !== -1) {
+        screenResults.classList.add("hidden");
+        screenQuiz.classList.remove("hidden");
+        loadStep(firstIndex);
+      }
+    });
+  });
+
+  toggleCheatBtn.addEventListener("click", () => {
+    const isHidden = cheatBox.classList.toggle("hidden");
+    cheatArrow.textContent = isHidden ? "Mostrar ▼" : "Ocultar ▲";
+  });
+
+  btnPrev.addEventListener("click", () => {
+    saveCurrentInputs();
+    if (currentStepIndex > 0) {
+      loadStep(currentStepIndex - 1);
+    }
+  });
+
+  btnSubmit.addEventListener("click", handleSubmission);
+
+  btnNext.addEventListener("click", () => {
+    saveCurrentInputs();
+    if (currentStepIndex + 1 < STEPS.length) {
+      loadStep(currentStepIndex + 1);
+    } else {
+      showResults();
+    }
+  });
+
+  btnFinishNow.addEventListener("click", () => {
+    saveCurrentInputs();
+    showResults();
+  });
+
+  btnBackToQuiz.addEventListener("click", () => {
+    screenResults.classList.add("hidden");
+    screenQuiz.classList.remove("hidden");
+    loadStep(currentStepIndex);
+  });
+
+  // Persist current DOM inputs before switching steps/tabs
+  function saveCurrentInputs() {
+    if (screenQuiz.classList.contains("hidden")) return;
+    const step = STEPS[currentStepIndex];
+    const st = stepStates[currentStepIndex];
+    if (st.resolved) return;
+
+    if (step.type === "bank" || step.type === "text") {
+      const el = document.getElementById("text-answer");
+      if (el) st.textValue = el.value;
+    } else if (step.type === "cloze") {
+      step.gaps.forEach((_, i) => {
+        const el = document.getElementById(`cloze-${i}`);
+        if (el) st.clozeValues[i] = el.value;
+      });
+    } else if (step.type === "matching") {
+      step.leftItems.forEach((_, i) => {
+        const el = document.getElementById(`match-${i}`);
+        if (el) st.matchValues[i] = el.value;
+      });
+    } else if (step.type === "tf") {
+      const el = document.getElementById("tf-evidence");
+      if (el) st.tfEvidence = el.value;
+    }
+  }
+
+  function updateProgress() {
+    let completedItems = 0;
+    const secDone = { vocab: 0, grammar: 0, reading: 0 };
+
+    STEPS.forEach((step, idx) => {
+      if (stepStates[idx].resolved) {
+        completedItems += step.itemsCount;
+        secDone[getSectionKey(step.section)] += step.itemsCount;
+      }
+    });
+
+    const totalItems = 34;
+    const pct = Math.round((completedItems / totalItems) * 100);
+    progressFill.style.width = pct + "%";
+    progressPercent.textContent = pct + "%";
+
+    if (screenIntro && !screenIntro.classList.contains("hidden")) {
+      progressLabel.textContent = "Inicio";
+    } else {
+      progressLabel.textContent = `Progreso: ${completedItems} de ${totalItems} ítems completados`;
+    }
+
+    document.getElementById("tab-sub-vocab").textContent = `${secDone.vocab} / 12`;
+    document.getElementById("tab-sub-grammar").textContent = `${secDone.grammar} / 12`;
+    document.getElementById("tab-sub-reading").textContent = `${secDone.reading} / 10`;
+
+    const activeSec = getSectionKey(STEPS[currentStepIndex].section);
+    sectionNav.querySelectorAll(".nav-tab").forEach(tab => {
+      tab.classList.toggle("active", tab.getAttribute("data-sec") === activeSec);
+    });
+  }
+
+  function normalizeText(str) {
+    return str
+      .toLowerCase()
+      .trim()
+      .replace(/[.,!?;:'"“”‘’()]/g, "")
+      .replace(/\s+/g, " ");
+  }
+
+  // ==================== RENDER STEP ====================
+  function loadStep(index) {
+    currentStepIndex = index;
+    const step = STEPS[index];
+    const st = stepStates[index];
+    const activeSec = getSectionKey(step.section);
+
+    updateProgress();
+
+    secPill.textContent = step.section;
+
+    // Build section-local step dots
+    const secSteps = STEPS.map((s, idx) => ({ s, idx }))
+      .filter(item => getSectionKey(item.s.section) === activeSec);
+    const localPos = secSteps.findIndex(item => item.idx === index) + 1;
+    qCounter.textContent = `Actividad ${localPos} de ${secSteps.length} en esta sección`;
+
+    stepDots.innerHTML = secSteps.map((item, i) => {
+      const itemState = stepStates[item.idx];
+      let cls = "step-dot";
+      if (item.idx === index) cls += " current";
+      else if (itemState.resolved) {
+        cls += itemState.earnedPoints >= item.s.itemsCount * 0.5 ? " done-ok" : " done-warn";
+      }
+      return `<button type="button" class="${cls}" data-jump="${item.idx}" title="Ir a actividad ${i + 1}">${i + 1}</button>`;
+    }).join("");
+
+    stepDots.querySelectorAll(".step-dot").forEach(dot => {
+      dot.addEventListener("click", () => {
+        saveCurrentInputs();
+        loadStep(Number(dot.getAttribute("data-jump")));
+      });
+    });
+
+    // Show grammar helper only in Section 2
+    if (activeSec === "grammar") {
+      grammarRefWrap.classList.remove("hidden");
+    } else {
+      grammarRefWrap.classList.add("hidden");
+    }
+
+    // Show reading text only in Section 3
+    if (activeSec === "reading") {
+      readingPassageWrap.classList.remove("hidden");
+    } else {
+      readingPassageWrap.classList.add("hidden");
+    }
+
+    // Navigation buttons state
+    btnPrev.disabled = index === 0;
+    btnNext.textContent = index + 1 < STEPS.length ? "Siguiente →" : "Ver nota final →";
+    answerWarning.style.display = "none";
+
+    renderQuestionUI(step, st);
+
+    // Restore feedback & button state for this step
+    if (st.resolved) {
+      btnSubmit.classList.add("hidden");
+      feedbackArea.className = `feedback ${st.statusClass}`;
+      feedbackArea.innerHTML = `<span class="feedback-title">${st.feedbackTitle}</span>${st.feedbackDetail}`;
+      feedbackArea.classList.remove("hidden");
+    } else {
+      btnSubmit.classList.remove("hidden");
+      btnSubmit.disabled = false;
+      btnSubmit.textContent = st.attemptCount === 1 ? "Comprobar segundo intento" : "Comprobar respuesta";
+      if (st.attemptCount === 1 && st.feedbackTitle) {
+        feedbackArea.className = "feedback hint";
+        feedbackArea.innerHTML = `<span class="feedback-title">${st.feedbackTitle}</span>${st.feedbackDetail}`;
+        feedbackArea.classList.remove("hidden");
+      } else {
+        feedbackArea.classList.add("hidden");
+        feedbackArea.className = "feedback hidden";
+      }
+    }
+  }
+
+  function renderQuestionUI(step, st) {
+    let html = `<div class="task-instruction">${step.instruction}</div>`;
+
+    if (step.type === "mcq") {
+      html += `<div class="prompt-sentence">${step.prompt}</div>`;
+      html += `<div class="options-list">`;
+      const letters = ["A", "B", "C", "D"];
+      step.options.forEach((opt, idx) => {
+        let extraCls = "";
+        if (st.resolved) {
+          if (opt === step.answer) extraCls = " correct-opt";
+          else if (opt === st.selectedOption) extraCls = " wrong-opt";
+        } else if (opt === st.selectedOption) {
+          extraCls = " selected";
+        }
+        html += `
+          <button type="button" class="option-btn${extraCls}" data-val="${escapeHtml(opt)}" ${st.resolved ? "disabled" : ""}>
+            <span class="opt-letter">${letters[idx]}</span>
+            <span>${opt}</span>
+          </button>`;
+      });
+      html += `</div>`;
+      questionBody.innerHTML = html;
+
+      questionBody.querySelectorAll(".option-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (st.resolved) return;
+          questionBody.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          st.selectedOption = btn.getAttribute("data-val");
+          answerWarning.style.display = "none";
+        });
+      });
+
+    } else if (step.type === "bank") {
+      html += `<div class="word-bank">`;
+      step.bank.forEach(word => {
+        html += `<button type="button" class="bank-chip" data-word="${escapeHtml(word)}">${word}</button>`;
+      });
+      html += `</div>`;
+      html += `<div class="prompt-sentence">${step.prompt}</div>`;
+      html += `<input type="text" id="text-answer" value="${escapeHtml(st.textValue)}" placeholder="Haz clic en una palabra del banco o escríbela aquí" ${st.resolved ? "disabled" : ""}>`;
+      questionBody.innerHTML = html;
+
+      const inputEl = document.getElementById("text-answer");
+      questionBody.querySelectorAll(".bank-chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          if (st.resolved) return;
+          inputEl.value = chip.getAttribute("data-word");
+          st.textValue = inputEl.value;
+          answerWarning.style.display = "none";
+        });
+      });
+
+    } else if (step.type === "text") {
+      html += `<div class="prompt-sentence">${step.prompt}</div>`;
+      html += `<input type="text" id="text-answer" value="${escapeHtml(st.textValue)}" placeholder="${step.placeholder || 'Escribe tu respuesta'}" ${st.resolved ? "disabled" : ""}>`;
+      questionBody.innerHTML = html;
+
+    } else if (step.type === "cloze") {
+      html += `<div class="cloze-passage">`;
+      step.segments.forEach((seg, i) => {
+        html += seg;
+        if (i < step.gaps.length) {
+          const g = step.gaps[i];
+          const saved = st.clozeValues[i] || "";
+          html += `<select class="cloze-select" id="cloze-${i}" aria-label="${g.label}" ${st.resolved ? "disabled" : ""}>
+            <option value="">-- (${i + 9}) elige --</option>
+            ${g.options.map(o => `<option value="${escapeHtml(o)}" ${saved === o ? "selected" : ""}>${o}</option>`).join("")}
+          </select>`;
+        }
+      });
+      html += `</div>`;
+      questionBody.innerHTML = html;
+
+    } else if (step.type === "matching") {
+      step.leftItems.forEach((left, i) => {
+        const saved = st.matchValues[i] || "";
+        html += `
+          <div class="match-row">
+            <div class="match-left">${left}</div>
+            <div>
+              <select id="match-${i}" aria-label="Ending for ${i + 1}" ${st.resolved ? "disabled" : ""}>
+                <option value="">-- Selecciona el final --</option>
+                ${step.rightOptions.map(opt => `<option value="${escapeHtml(opt)}" ${saved === opt ? "selected" : ""}>${opt}</option>`).join("")}
+              </select>
+            </div>
+          </div>`;
+      });
+      questionBody.innerHTML = html;
+
+    } else if (step.type === "tf") {
+      html += `<div class="prompt-sentence">${step.statement}</div>`;
+      html += `
+        <div class="tf-choices">
+          <button type="button" class="tf-btn ${st.selectedTF === "True" ? "selected" : ""}" data-tf="True" ${st.resolved ? "disabled" : ""}>TRUE</button>
+          <button type="button" class="tf-btn ${st.selectedTF === "False" ? "selected" : ""}" data-tf="False" ${st.resolved ? "disabled" : ""}>FALSE</button>
+        </div>
+        <label class="field-label" for="tf-evidence">Justificación (copia una cita breve o explica la evidencia del texto en inglés):</label>
+        <textarea id="tf-evidence" rows="2" placeholder="Escribe aquí la evidencia del texto..." ${st.resolved ? "disabled" : ""}>${escapeHtml(st.tfEvidence)}</textarea>
+      `;
+      questionBody.innerHTML = html;
+
+      questionBody.querySelectorAll(".tf-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (st.resolved) return;
+          questionBody.querySelectorAll(".tf-btn").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          st.selectedTF = btn.getAttribute("data-tf");
+          answerWarning.style.display = "none";
+        });
+      });
+    }
+  }
+
+  // ==================== EVALUATION ====================
+  function handleSubmission() {
+    const step = STEPS[currentStepIndex];
+    const st = stepStates[currentStepIndex];
+    if (st.resolved) return;
+
+    const multiplier = st.attemptCount === 0 ? 1.0 : 0.5;
+
+    // 1. MCQ
+    if (step.type === "mcq") {
+      if (!st.selectedOption) {
+        answerWarning.style.display = "block";
+        return;
+      }
+      answerWarning.style.display = "none";
+      const isCorrect = st.selectedOption === step.answer;
+
+      if (isCorrect) {
+        st.earnedPoints = 1 * multiplier;
+        markOptionsUI(step.answer, null);
+        finishStep("success", "¡Correcto!", step.explanation);
+      } else if (st.attemptCount === 0) {
+        st.attemptCount = 1;
+        showHint(step.hint);
+      } else {
+        st.earnedPoints = 0;
+        markOptionsUI(step.answer, st.selectedOption);
+        finishStep("error", `Incorrecto. La respuesta correcta es: "${step.answer}".`, step.explanation);
+      }
+    }
+
+    // 2. BANK or TEXT
+    else if (step.type === "bank" || step.type === "text") {
+      const inputEl = document.getElementById("text-answer");
+      const raw = inputEl.value.trim();
+      st.textValue = raw;
+      if (!raw) {
+        answerWarning.style.display = "block";
+        inputEl.focus();
+        return;
+      }
+      answerWarning.style.display = "none";
+      const normUser = normalizeText(raw);
+      const validList = Array.isArray(step.answer) ? step.answer : [step.answer];
+      const isCorrect = validList.some(ans => normalizeText(ans) === normUser);
+      const shownCorrect = step.displayAnswer || validList[0];
+
+      if (isCorrect) {
+        st.earnedPoints = 1 * multiplier;
+        inputEl.disabled = true;
+        finishStep("success", "¡Correcto!", step.explanation);
+      } else if (st.attemptCount === 0) {
+        st.attemptCount = 1;
+        showHint(step.hint);
+      } else {
+        st.earnedPoints = 0;
+        inputEl.disabled = true;
+        finishStep("error", `Incorrecto. La respuesta correcta es: "${shownCorrect}".`, step.explanation);
+      }
+    }
+
+    // 3. CLOZE (4 gaps)
+    else if (step.type === "cloze") {
+      const userVals = [];
+      for (let i = 0; i < step.gaps.length; i++) {
+        const val = document.getElementById(`cloze-${i}`).value;
+        st.clozeValues[i] = val;
+        if (!val) {
+          answerWarning.style.display = "block";
+          return;
+        }
+        userVals.push(val);
+      }
+      answerWarning.style.display = "none";
+
+      let correctCount = 0;
+      userVals.forEach((v, i) => {
+        if (v === step.gaps[i].answer) correctCount++;
+      });
+
+      if (correctCount === step.gaps.length) {
+        st.earnedPoints = correctCount * multiplier;
+        lockSelects(".cloze-select");
+        finishStep("success", "¡Excelente! Has completado todos los huecos correctamente.", step.explanation);
+      } else if (st.attemptCount === 0) {
+        st.attemptCount = 1;
+        showHint(`Has acertado ${correctCount} de ${step.gaps.length} huecos. ${step.hint}`);
+      } else {
+        st.earnedPoints = correctCount * 0.5;
+        lockSelects(".cloze-select");
+        const correctSummary = step.gaps.map((g, idx) => `(${idx + 9}) ${g.answer}`).join(" · ");
+        finishStep(
+          "error",
+          `Has acertado ${correctCount} de ${step.gaps.length}. Soluciones: ${correctSummary}.`,
+          step.explanation
+        );
+      }
+    }
+
+    // 4. MATCHING (5 pairs)
+    else if (step.type === "matching") {
+      const userVals = [];
+      for (let i = 0; i < step.leftItems.length; i++) {
+        const val = document.getElementById(`match-${i}`).value;
+        st.matchValues[i] = val;
+        if (!val) {
+          answerWarning.style.display = "block";
+          return;
+        }
+        userVals.push(val);
+      }
+      answerWarning.style.display = "none";
+
+      let correctCount = 0;
+      userVals.forEach((v, i) => {
+        if (v === step.answers[i]) correctCount++;
+      });
+
+      if (correctCount === step.leftItems.length) {
+        st.earnedPoints = correctCount * multiplier;
+        lockSelects("#question-body select");
+        finishStep("success", "¡Perfecto! Todas las parejas son correctas.", step.explanation);
+      } else if (st.attemptCount === 0) {
+        st.attemptCount = 1;
+        showHint(`Tienes ${correctCount} de 5 combinaciones bien. ${step.hint}`);
+      } else {
+        st.earnedPoints = correctCount * 0.5;
+        lockSelects("#question-body select");
+        const solList = step.answers.map((a, idx) => `${idx + 1} → ${a}`).join("<br>");
+        finishStep(
+          "error",
+          `Has acertado ${correctCount} de 5 combinaciones.`,
+          `Combinaciones correctas:<br>${solList}`
+        );
+      }
+    }
+
+    // 5. TRUE / FALSE + EVIDENCE
+    else if (step.type === "tf") {
+      const evInput = document.getElementById("tf-evidence");
+      const evText = evInput.value.trim();
+      st.tfEvidence = evText;
+      if (!st.selectedTF || evText.length < 4) {
+        answerWarning.textContent = "Por favor, selecciona TRUE o FALSE y escribe una breve evidencia del texto.";
+        answerWarning.style.display = "block";
+        return;
+      }
+      answerWarning.style.display = "none";
+
+      const tfCorrect = st.selectedTF === step.tfAnswer;
+      const normEv = normalizeText(evText);
+      const evCorrect = step.keywords.some(kw => normEv.includes(normalizeText(kw)));
+
+      if (tfCorrect && evCorrect) {
+        st.earnedPoints = 1.0 * multiplier;
+        evInput.disabled = true;
+        questionBody.querySelectorAll(".tf-btn").forEach(b => b.disabled = true);
+        finishStep("success", "¡Muy bien! Tanto la elección como la evidencia del texto son correctas.", step.explanation);
+      } else if (st.attemptCount === 0) {
+        st.attemptCount = 1;
+        let specificMsg = "";
+        if (!tfCorrect && !evCorrect) {
+          specificMsg = "Revisa tanto la opción (True/False) como la evidencia en el texto.";
+        } else if (!tfCorrect) {
+          specificMsg = "Tu evidencia apunta en buena dirección, pero revisa si la afirmación es True o False.";
+        } else {
+          specificMsg = "Has acertado True/False, pero añade un dato concreto del texto para justificarlo.";
+        }
+        showHint(`${specificMsg} Pista: ${step.hint}`);
+      } else {
+        let earned = 0;
+        if (tfCorrect) earned += 0.25;
+        if (evCorrect) earned += 0.25;
+        st.earnedPoints = earned;
+        evInput.disabled = true;
+        questionBody.querySelectorAll(".tf-btn").forEach(b => b.disabled = true);
+        finishStep(
+          earned > 0 ? "hint" : "error",
+          `Respuesta correcta: ${step.tfAnswer}. Evidencia modelo: "${step.modelEvidence}"`,
+          step.explanation
+        );
+      }
+    }
+  }
+
+  function markOptionsUI(correctVal, wrongVal) {
+    questionBody.querySelectorAll(".option-btn").forEach(btn => {
+      btn.disabled = true;
+      const val = btn.getAttribute("data-val");
+      if (val === correctVal) btn.classList.add("correct-opt");
+      if (wrongVal && val === wrongVal) btn.classList.add("wrong-opt");
+    });
+  }
+
+  function lockSelects(selector) {
+    questionBody.querySelectorAll(selector).forEach(s => s.disabled = true);
+  }
+
+  function showHint(hintText) {
+    const st = stepStates[currentStepIndex];
+    st.feedbackTitle = "💡 Primer intento incorrecto — Segundo intento disponible";
+    st.feedbackDetail = hintText;
+    feedbackArea.className = "feedback hint";
+    feedbackArea.innerHTML = `<span class="feedback-title">${st.feedbackTitle}</span>${st.feedbackDetail}`;
+    feedbackArea.classList.remove("hidden");
+    btnSubmit.textContent = "Comprobar segundo intento";
+  }
+
+  function finishStep(statusClass, titleText, detailText) {
+    const st = stepStates[currentStepIndex];
+    st.resolved = true;
+    st.statusClass = statusClass;
+    st.feedbackTitle = titleText;
+    st.feedbackDetail = detailText;
+
+    feedbackArea.className = `feedback ${statusClass}`;
+    feedbackArea.innerHTML = `<span class="feedback-title">${titleText}</span>${detailText}`;
+    feedbackArea.classList.remove("hidden");
+
+    btnSubmit.classList.add("hidden");
+    updateProgress();
+    // Refresh current dot color
+    const currentDot = stepDots.querySelector(`.step-dot[data-jump="${currentStepIndex}"]`);
+    if (currentDot) {
+      const step = STEPS[currentStepIndex];
+      currentDot.classList.add(st.earnedPoints >= step.itemsCount * 0.5 ? "done-ok" : "done-warn");
+    }
+  }
+
+  // ==================== FINAL RESULTS ====================
+  function showResults() {
+    updateProgress();
+    screenQuiz.classList.add("hidden");
+    screenResults.classList.remove("hidden");
+
+    const scores = { vocab: 0, grammar: 0, reading: 0 };
+    let completedItems = 0;
+
+    STEPS.forEach((step, idx) => {
+      const st = stepStates[idx];
+      scores[getSectionKey(step.section)] += st.earnedPoints;
+      if (st.resolved) completedItems += step.itemsCount;
+    });
+
+    const totalRaw = scores.vocab + scores.grammar + scores.reading; // Max 34
+    const finalGrade = Math.min(10, Math.round((totalRaw / 34) * 100) / 10).toFixed(1);
+
+    document.getElementById("res-student-line").textContent =
+      `Estudiante: ${studentName} · Actividades completadas: ${completedItems} de 34`;
+    document.getElementById("res-score").textContent = finalGrade;
+
+    const numGrade = parseFloat(finalGrade);
+    let msg = "";
+    if (completedItems < 34) {
+      msg = `Has completado ${completedItems} de 34 ítems. Puedes volver a las actividades para terminar las pendientes si lo deseas.`;
+    } else if (numGrade >= 8.5) {
+      msg = "¡Excelente trabajo de investigación! Dominas el vocabulario y los tiempos pasados.";
+    } else if (numGrade >= 6.5) {
+      msg = "¡Buen trabajo! Has resuelto el caso con soltura. Repasa los pequeños fallos para perfeccionar.";
+    } else if (numGrade >= 5.0) {
+      msg = "Prueba superada. Conviene repasar el contraste entre Past Simple y Past Perfect Simple.";
+    } else {
+      msg = "Necesitas repasar el vocabulario de la unidad y las reglas del Past Perfect antes del examen.";
+    }
+    document.getElementById("res-message").textContent = msg;
+
+    const breakdownHTML = `
+      <tr>
+        <td>1. Vocabulary</td>
+        <td>12 preguntas</td>
+        <td>${scores.vocab.toFixed(1)} / 12.0 pts</td>
+      </tr>
+      <tr>
+        <td>2. Grammar</td>
+        <td>12 preguntas</td>
+        <td>${scores.grammar.toFixed(1)} / 12.0 pts</td>
+      </tr>
+      <tr>
+        <td>3. Reading Comprehension</td>
+        <td>10 preguntas (5 Match + 5 T/F)</td>
+        <td>${scores.reading.toFixed(1)} / 10.0 pts</td>
+      </tr>
+      <tr>
+        <td><strong>Total acumulado</strong></td>
+        <td><strong>${completedItems} / 34 completadas</strong></td>
+        <td><strong>${totalRaw.toFixed(1)} / 34.0 pts → ${finalGrade} / 10</strong></td>
+      </tr>
+    `;
+    document.getElementById("res-breakdown").innerHTML = breakdownHTML;
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+</script>
+</body>
+</html>
